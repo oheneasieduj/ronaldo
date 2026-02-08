@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hey!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Neutral meta tags to prevent link preview -->
+  <meta name="title" content=" ">
+  <meta name="description" content=" ">
+  <meta property="og:title" content=" ">
+  <meta property="og:description" content=" ">
+  <meta property="og:image" content=" ">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    :root {
+      --bg: #fde2e4;
+      --bg-soft: #fff0f5;
+      --primary: #ff4d6d;
+      --primary-hover: #e63b5e;
+      --accent: #ff8fa3;
+      --text-dark: #4a2c2a;
+      --shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), var(--bg-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      color: var(--text-dark);
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10%;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      animation: floatUp 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -8px; left: 0; }
+    .heart::after { left: -8px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: white;
+      padding: 2.2rem 1.6rem 2.5rem;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 1rem; }
+    .buttons { position: relative; min-height: 120px; }
+
+    button {
+      font-size: 1.05rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .yes-btn { background: var(--primary); color: white; }
+    .yes-btn:hover { background: var(--primary-hover); }
+    .no-btn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 0.9rem;
+    }
+
+    .give-up {
+      margin-top: 1.3rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .give-up.visible { opacity: 1; font-weight: 600; }
+
+    .success { display: none; animation: fadeIn 0.6s ease forwards; }
+    .success h2 { margin-bottom: 1rem; }
+
+    .love-letter {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.6rem;
+      white-space: pre-line;
+      min-height: 200px;
+      text-align: left;
+    }
+
+    .playlist-text {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .playlist-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .burst-heart {
+      position: fixed;
+      font-size: 18px;
+      animation: burst 1.8s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burst {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-120px); }
+    }
+
+    /* scroll hint arrow */
+    .scroll-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: var(--primary);
+      opacity: 0;
+      animation: bounce 1.2s infinite;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.5s ease;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg"></div>
+
+<!-- scroll hint -->
+<div class="scroll-hint" id="scrollHint">⬇️</div>
+
+<main class="container">
+  <div class="main-content">
+    <h1>Will you be my Valentine, Mami?</h1>
+
+    <div class="buttons">
+      <button class="yes-btn" id="yesBtn">Yes</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+
+    <div class="give-up" id="giveUp">Just give up.</div>
+  </div>
+
+  <div class="success" id="success">
+    <h2>You stubborn child.</h2>
+
+    <div class="love-letter" id="loveLetter"></div>
+
+    <div class="playlist-text" id="playlistText">
+I made this playlist for you ❤️
+    </div>
+
+    <a
+      class="playlist-btn"
+      href="https://open.spotify.com/playlist/6TpSuipo5C7TvMf0KezW6P?si=6de1464dc63940e2&pt=97495aad63ecdd2047c22706876d8af9"
+      target="_blank"
+      rel="noopener"
+      id="playlistBtn"
+    >
+      Open Playlist
+    </a>
+  </div>
+</main>
+
+<script>
+  let noCount = 0;
+  let scaleYes = 1;
+  let scaleNo = 1;
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const giveUp = document.getElementById("giveUp");
+  const success = document.getElementById("success");
+  const mainContent = document.querySelector(".main-content");
+  const heartsBg = document.querySelector(".hearts-bg");
+
+  const loveLetterEl = document.getElementById("loveLetter");
+  const playlistTextEl = document.getElementById("playlistText");
+  const playlistBtnEl = document.getElementById("playlistBtn");
+  const scrollHintEl = document.getElementById("scrollHint");
+
+  const loveLetterText = `ive got a few things i want to tell you.
+I love the way you light up my days just by being you.
+I love the way you get excited about things im excited about.
+I love the way you say God willing to everything.
+I love the way you tease me sometimes although its annoying in the moment.
+I love the way you work hard and are determined to do your best in everything.
+i love your eyes.
+i love your smile.
+i love the fact that i dont have to pretend with you.
+You see me and i see you.
+You’re my favorite notification, my favorite thought, my favorite person.
+you bring me so much joy and happiness.
+its been a year now and i thank God he made you show up when you did.
+You are my everything and i thank God you are in my life.
+i dont know what the future looks like, but i know one thing for sure.
+I want you in it by my side.
+I love you.
+
+oh I love it when you call me Papi 😉`;
+
+  // create hearts in background
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heartsBg.appendChild(heart);
+  }
+
+  noBtn.addEventListener("click", () => {
+    noCount++;
+    scaleYes = Math.min(scaleYes + 0.06, 2.2);
+    scaleNo = Math.max(scaleNo - 0.05, 0.6);
+    yesBtn.style.transform = `scale(${scaleYes})`;
+    noBtn.style.transform = `scale(${scaleNo})`;
+
+    if (noCount >= 3) giveUp.classList.add("visible");
+
+    noBtn.style.left = Math.random() * 60 + "%";
+    noBtn.style.top = Math.random() * 40 + "%";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    mainContent.style.display = "none";
+    success.style.display = "block";
+    noBtn.disabled = true;
+
+    // hearts burst
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement("div");
+      h.className = "burst-heart";
+      h.textContent = "❤️";
+      h.style.left = Math.random() * window.innerWidth + "px";
+      h.style.bottom = "40%";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1800);
+    }
+
+    // show scroll hint
+    scrollHintEl.style.opacity = 1;
+
+    // smooth typing animation
+    let index = 0;
+    function typeLetter() {
+      if (index < loveLetterText.length) {
+        loveLetterEl.textContent += loveLetterText[index];
+        index++;
+        setTimeout(typeLetter, 70 + Math.random() * 40); // smoother typing
+      } else {
+        playlistTextEl.style.opacity = 1;
+        playlistBtnEl.style.opacity = 1;
+        scrollHintEl.style.opacity = 0; // hide arrow after typing
+      }
+    }
+    typeLetter();
+  });
+</script>
+
+</body>
+</html>
